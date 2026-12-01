@@ -1,0 +1,57 @@
+{
+  "name": "mdm-agent",
+  "productName": "MdmAgent",
+  "version": "2.0.0",
+  "description": "Noutbukni masofadan bloklash/ochish agenti (Windows)",
+  "main": "src/main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win --x64 --dir",
+    "pack-update": "node scripts/pack-update.js",
+    "build:installer": "node scripts/write-server-url.js && electron-builder --win --x64 nsis"
+  },
+  "devDependencies": {
+    "electron": "^38.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "uz.local.mdmagent",
+    "productName": "MdmAgent",
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "install",
+        "to": "install",
+        "filter": [
+          "*.ps1"
+        ]
+      },
+      {
+        "from": "build/server.json",
+        "to": "server.json"
+      }
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "win": {
+      "target": "dir"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": true,
+      "allowElevation": true,
+      "runAfterFinish": false,
+      "createDesktopShortcut": false,
+      "createStartMenuShortcut": false,
+      "artifactName": "MdmAgent-Setup.exe",
+      "include": "build/installer.nsh"
+    }
+  }
+}

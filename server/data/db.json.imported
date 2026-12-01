@@ -1,0 +1,15 @@
+{
+  "shops": [
+    {
+      "id": "e6a30e70-47a6-4ad4-ac23-c4b3edd74944",
+      "name": "aminov",
+      "username": "aminovmobile",
+      "passwordHash": "scrypt$caaeaf18bd1b2256adbea505cbbf755e$7c2961c7d198479b89c8fc57b851ce9472c9eedf938031785d4bf6ec31968a38818db74aa1199707b9f529847df54b78b77e12863d48a1aa243ffbf6db68c7a8",
+      "enrollKey": "656ec3ac91ca0b743c4f9fde156d7b77",
+      "active": true,
+      "createdAt": "2026-11-30T16:10:49.054Z"
+    }
+  ],
+  "devices": [],
+  "events": []
+}

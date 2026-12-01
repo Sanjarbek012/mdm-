@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:" />
+  <title>Bloklangan</title>
+  <link rel="stylesheet" href="lock.css" />
+</head>
+<body>
+  <main>
+    <div class="icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="64" height="64"><path fill="currentColor" d="M12 1a5 5 0 0 0-5 5v4H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-1V6a5 5 0 0 0-5-5Zm-3 9V6a3 3 0 1 1 6 0v4H9Zm3 4a2 2 0 0 1 1 3.73V19h-2v-1.27A2 2 0 0 1 12 14Z"/></svg>
+    </div>
+    <h1>Noutbuk bloklangan</h1>
+    <p id="message" class="message"></p>
+    <p id="payment" class="payment hidden"></p>
+    <p id="contact" class="contact"></p>
+
+    <section id="unlock" class="unlock hidden">
+      <div class="challenge">
+        <span>So'rov kodi</span>
+        <b id="challenge"></b>
+      </div>
+      <p class="hint">Internet bo'lmasa: shu so'rov kodini administratorga ayting va u bergan 8 xonali kodni kiriting.</p>
+      <form id="form">
+        <input id="code" inputmode="numeric" autocomplete="off" maxlength="9" placeholder="•••• ••••" />
+        <button type="submit">Ochish</button>
+      </form>
+      <p id="error" class="error"></p>
+    </section>
+
+    <footer id="host"></footer>
+  </main>
+  <script src="lock.js"></script>
+</body>
+</html>

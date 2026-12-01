@@ -1,0 +1,19 @@
+# Server porti
+PORT=3000
+
+# Panelga kirish uchun login
+ADMIN_USERNAME=admin
+# Parol xeshi: `npm run hash-password -- SizningParolingiz` buyrug'i chiqargan qatorni shu yerga qo'ying
+ADMIN_PASSWORD_HASH=scrypt$2a5755a08e38cb9c156c37655cd2da86$5171b6a2525e94fa2e23cc271a77469c669fe10fca261fe5e9350dcbf8a2b42bf8496747f7e682b4235545a6cec636faf9191880acdbc03cad36227bc517772a
+
+# Panel tokenlari uchun maxfiy kalit (kamida 32 ta tasodifiy belgi)
+JWT_SECRET=35e2982e41a940a2fa657af981a36ee842d5b4af1f0c60cb944443f878be91e5
+
+# Agent birinchi marta ulanganda ishlatadigan kalit (install.ps1 dagi -EnrollKey bilan bir xil bo'lsin)
+ENROLL_KEY=bae5c3557b78e1ed9909e562180f876f
+
+# Agent serverga necha soniyada bir murojaat qiladi
+POLL_SECONDS=15
+
+# Ma'lumotlar fayli
+DATA_FILE=data/db.json

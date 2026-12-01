@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Noutbuklar boshqaruvi</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <!-- Kirish -->
+  <section id="login-view" class="center hidden">
+    <form id="login-form" class="card login">
+      <h1>Noutbuklar boshqaruvi</h1>
+      <label>Login<input name="username" autocomplete="username" required /></label>
+      <label>Parol<input name="password" type="password" autocomplete="current-password" required /></label>
+      <button type="submit" class="primary">Kirish</button>
+      <p id="login-error" class="error"></p>
+    </form>
+  </section>
+
+  <!-- Asosiy panel -->
+  <section id="app-view" class="hidden">
+    <header>
+      <h1>Noutbuklar</h1>
+      <div class="header-right">
+        <span id="summary" class="muted"></span>
+        <button id="add-device" class="primary">+ Noutbuk qo'shish</button>
+        <button id="logout" class="ghost">Chiqish</button>
+      </div>
+    </header>
+
+    <main>
+      <div class="card">
+        <table>
+          <thead>
+            <tr>
+              <th>Nomi / mijoz</th>
+              <th>Kompyuter</th>
+              <th>Aloqa</th>
+              <th>Holat</th>
+              <th>To'lov</th>
+              <th>Oxirgi aloqa</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="devices"></tbody>
+        </table>
+        <p id="empty" class="muted hidden">Hali birorta noutbuk ulanmagan. Yuqoridagi <b>"+ Noutbuk qo'shish"</b> tugmasini bosing.</p>
+      </div>
+
+      <div class="card">
+        <h2>So'nggi hodisalar</h2>
+        <ul id="events" class="events"></ul>
+      </div>
+    </main>
+  </section>
+
+  <!-- Noutbuk qo'shish -->
+  <dialog id="add-dialog" class="wide">
+    <form method="dialog" class="dialog-body">
+      <h2>Noutbuk qo'shish</h2>
+      <p class="muted">Noutbuk agent o'rnatilganda o'zi shu ro'yxatga qo'shiladi. Buning uchun:</p>
+      <ol class="steps">
+        <li><code>agent</code> papkasini (ichida <code>dist\win-unpacked</code> va <code>install</code>) noutbukka ko'chiring.</li>
+        <li>Noutbukda PowerShell'ni <b>Administrator sifatida</b> oching va <code>agent\install</code> papkasiga kiring.</li>
+        <li>Quyidagi buyruqni bajaring:</li>
+      </ol>
+      <label>Ochish uchun aloqa (bloklash ekranida ko'rinadi)
+        <input id="add-contact" value="Ochish uchun qo'ng'iroq qiling: +998 " />
+      </label>
+      <pre id="add-command" class="command"></pre>
+      <p class="muted small">Server manzili: <b id="add-server"></b>. Noutbuk boshqa joyda bo'lsa, server internetda (VPS'da) bo'lishi kerak — <code>localhost</code> faqat shu kompyuterning o'zida ishlaydi.</p>
+      <p class="muted small">Noutbuk ro'yxatda paydo bo'lgach, <b>To'lovlar</b> tugmasi orqali mijoz va oylik to'lov jadvalini kiriting.</p>
+      <div class="actions">
+        <button value="close" class="ghost">Yopish</button>
+        <button type="button" id="add-copy" class="primary">Buyruqni nusxalash</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- To'lovlar -->
+  <dialog id="pay-dialog" class="wide">
+    <div class="dialog-body">
+      <div class="dialog-head">
+        <h2>To'lovlar: <span data-name></span></h2>
+        <button type="button" class="ghost small" data-close>✕</button>
+      </div>
+
+      <section>
+        <h3>Mijoz</h3>
+        <div class="row">
+          <label>Ism familiya<input id="pay-customer" maxlength="100" /></label>
+          <label>Telefon<input id="pay-phone" maxlength="30" placeholder="+998 90 123 45 67" /></label>
+          <button type="button" id="pay-customer-save" class="align-end">Saqlash</button>
+        </div>
+      </section>
+
+      <section id="pay-create">
+        <h3>To'lov jadvalini yaratish</h3>
+        <p class="muted small">Birinchi to'lov sanasidan boshlab har oy shu kuni to'lov kutiladi. Shu kuni soat 00:00 gacha to'lanmagan bo'lsa, noutbuk avtomatik bloklanadi.</p>
+        <div class="row">
+          <label>Birinchi to'lov sanasi<input id="pay-start" type="date" /></label>
+          <label>Necha oy<input id="pay-months" type="number" min="1" max="60" value="12" /></label>
+          <label>Oylik summa (so'm)<input id="pay-amount" type="number" min="0" step="1000" placeholder="500000" /></label>
+          <button type="button" id="pay-create-btn" class="primary align-end">Jadval yaratish</button>
+        </div>
+      </section>
+
+      <section id="pay-list">
+        <h3>Jadval</h3>
+        <p id="pay-summary" class="muted"></p>
+        <table class="compact">
+          <thead><tr><th>#</th><th>Sana</th><th>Summa</th><th>Holat</th><th></th></tr></thead>
+          <tbody id="pay-rows"></tbody>
+        </table>
+        <div class="actions left">
+          <button type="button" id="pay-delete" class="ghost danger-text">Jadvalni o'chirish</button>
+        </div>
+      </section>
+      <p id="pay-error" class="error"></p>
+    </div>
+  </dialog>
+
+  <!-- Bloklash oynasi -->
+  <dialog id="lock-dialog">
+    <form method="dialog" class="dialog-body">
+      <h2>Bloklash: <span data-name></span></h2>
+      <label>Ekranda chiqadigan xabar
+        <textarea name="message" rows="3" maxlength="500" placeholder="Bu noutbuk administrator tomonidan bloklandi."></textarea>
+      </label>
+      <div class="actions">
+        <button value="ok" class="danger">Bloklash</button>
+        <button value="cancel" class="ghost" formnovalidate>Bekor qilish</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Oflayn kod oynasi -->
+  <dialog id="offline-dialog">
+    <form method="dialog" class="dialog-body">
+      <h2>Oflayn ochish kodi: <span data-name></span></h2>
+      <p class="muted">Noutbuk internetga ulanmagan bo'lsa, bloklash ekranidagi <b>so'rov kodini</b> (masalan <code>3-482915</code>) shu yerga yozing.</p>
+      <label>So'rov kodi<input name="challenge" placeholder="3-482915" /></label>
+      <div id="offline-result" class="code hidden"></div>
+      <p id="offline-error" class="error"></p>
+      <div class="actions">
+        <button value="ok" id="offline-submit" class="primary">Kod olish</button>
+        <button value="cancel" class="ghost" formnovalidate>Yopish</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Nomini o'zgartirish -->
+  <dialog id="rename-dialog">
+    <form method="dialog" class="dialog-body">
+      <h2>Nomini o'zgartirish</h2>
+      <label>Yangi nom<input name="name" maxlength="100" required /></label>
+      <div class="actions">
+        <button value="ok" class="primary">Saqlash</button>
+        <button value="cancel" class="ghost" formnovalidate>Bekor qilish</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Tasdiqlash -->
+  <dialog id="confirm-dialog">
+    <form method="dialog" class="dialog-body">
+      <h2 data-title></h2>
+      <p data-text class="muted"></p>
+      <div class="actions">
+        <button value="ok" class="danger">Ha</button>
+        <button value="cancel" class="ghost" formnovalidate>Yo'q</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

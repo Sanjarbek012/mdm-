@@ -1,0 +1,48 @@
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; height: 100%;
+  background: radial-gradient(circle at 50% 30%, #1e293b, #0f172a 70%);
+  color: #e2e8f0;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  user-select: none;
+  overflow: hidden;
+  cursor: default;
+}
+main {
+  height: 100%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 40px; gap: 6px;
+}
+.hidden { display: none !important; }
+.icon { color: #f87171; margin-bottom: 10px; }
+h1 { font-size: 34px; font-weight: 600; margin: 0 0 8px; }
+.message { font-size: 20px; max-width: 680px; line-height: 1.5; margin: 0; white-space: pre-wrap; }
+.contact { font-size: 17px; color: #93c5fd; margin: 10px 0 0; white-space: pre-wrap; }
+
+.unlock { margin-top: 36px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.challenge {
+  display: flex; flex-direction: column; gap: 4px;
+  background: rgba(148, 163, 184, .12); padding: 12px 26px; border-radius: 10px;
+}
+.challenge span { font-size: 13px; color: #94a3b8; text-transform: uppercase; letter-spacing: 1px; }
+.challenge b { font-size: 28px; letter-spacing: 3px; font-variant-numeric: tabular-nums; user-select: text; }
+.hint { font-size: 14px; color: #94a3b8; max-width: 440px; margin: 0; }
+
+form { display: flex; gap: 10px; margin-top: 6px; }
+input {
+  font: inherit; font-size: 22px; letter-spacing: 4px; text-align: center;
+  width: 220px; padding: 10px; border-radius: 8px;
+  border: 1px solid #334155; background: #0b1220; color: #fff; outline: none;
+}
+input:focus { border-color: #60a5fa; }
+button {
+  font: inherit; font-size: 17px; padding: 10px 22px; border: none; border-radius: 8px;
+  background: #2563eb; color: #fff; cursor: pointer;
+}
+button:disabled { opacity: .5; cursor: default; }
+.error { color: #fca5a5; min-height: 1.3em; margin: 0; }
+footer { position: fixed; bottom: 18px; font-size: 13px; color: #64748b; }
+.payment {
+  font-size: 16px; max-width: 620px; margin: 14px 0 0; padding: 10px 18px; border-radius: 8px;
+  background: rgba(34, 197, 94, .12); color: #bbf7d0; white-space: pre-wrap; user-select: text;
+}

@@ -1,0 +1,23 @@
+{
+  "name": "mdm-agent",
+  "productName": "MdmAgent",
+  "version": "1.0.0",
+  "description": "Noutbukni masofadan bloklash/ochish agenti (Windows)",
+  "main": "src/main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win --x64 --dir"
+  },
+  "devDependencies": {
+    "electron": "^38.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "uz.local.mdmagent",
+    "productName": "MdmAgent",
+    "files": ["src/**/*", "assets/**/*", "package.json"],
+    "directories": { "output": "dist" },
+    "win": { "target": "dir" }
+  }
+}

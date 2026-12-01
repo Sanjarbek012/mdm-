@@ -1,0 +1,12 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; font-family: "Segoe UI", system-ui, sans-serif; user-select: none; overflow: hidden; }
+body { background: #fff; color: #111827; border: 1px solid #e5e7eb; }
+.box { height: 100%; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; border-top: 4px solid #d97706; }
+.box.urgent { border-top-color: #dc2626; }
+.head { display: flex; align-items: center; gap: 8px; font-size: 15px; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: #d97706; }
+.urgent .dot { background: #dc2626; }
+p { margin: 0; font-size: 14px; line-height: 1.45; white-space: pre-wrap; }
+.muted { color: #6b7280; font-size: 13px; }
+.foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+button { font: inherit; font-size: 14px; padding: 7px 16px; border: none; border-radius: 6px; background: #2563eb; color: #fff; cursor: pointer; white-space: nowrap; }
